@@ -14,13 +14,15 @@
     "start": "node --env-file-if-exists=.env packages/web/src/main.ts"
   },
   "devDependencies": {
+    "@swc/core": "^1.16.30",
     "@types/node": "^26.6.11",
-    "dependency-cruiser": "^16.0.0",
+    "dependency-cruiser": "^18.9.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
+      "@swc/core",
       "esbuild"
     ]
   },

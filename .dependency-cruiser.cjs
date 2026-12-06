@@ -16,9 +16,11 @@ module.exports = {
   ],
   options: {
     tsConfig: { fileName: "tsconfig.base.json" },
+    // TS 7.0 has no JS compiler API; dependency-cruiser supports TS >=7.1. Until then parse with swc.
+    parser: "swc",
     tsPreCompilationDeps: true,
     combinedDependencies: true,
     enhancedResolveOptions: { exportsFields: ["exports"], conditionNames: ["import", "default"] },
-    exclude: { path: ["node_modules/(?!@ledgerly)", "/dist/"] },
+    exclude: { path: "node_modules/(?!@ledgerly)|/dist/" },
   },
 };

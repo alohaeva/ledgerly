@@ -44,3 +44,8 @@ Libraries are added **in the milestone that needs them**, not up front.
 - Corepack is no longer bundled with Node; pnpm is installed separately.
 - Hosting must offer Node 26. Acceptable: practice project.
 - Re-evaluate Hono vs Fastify at M9; Fastify's plugin system is a legitimate Plugin-pattern exercise.
+- **Tooling lag on TS 7.0:** TypeScript 7 is the native (Go) compiler and has no JS compiler API.
+  Tools that parse TS through that API break silently. dependency-cruiser cruised **0 modules** and
+  still reported "no violations". Fix: `parser: "swc"` (+ `@swc/core`) until we're on TS >=7.1, which
+  dependency-cruiser 18 supports. Lesson: an architecture check needs a canary (a known-bad import
+  that must fail), not just a green tick.
