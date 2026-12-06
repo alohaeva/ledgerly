@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import type { ContractId, ProductKind } from "@ledgerly/domain";
-import { buildServices } from "./compositionRoot.js";
+import { buildServices } from "./compositionRoot.ts";
 
 // M1: bare node:http on purpose. M9 introduces Front Controller / MVC properly.
 const services = buildServices();

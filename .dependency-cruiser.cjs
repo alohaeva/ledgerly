@@ -19,6 +19,6 @@ module.exports = {
     tsPreCompilationDeps: true,
     combinedDependencies: true,
     enhancedResolveOptions: { exportsFields: ["exports"], conditionNames: ["import", "default"] },
-    exclude: { path: "node_modules/(?!@ledgerly)" },
+    exclude: { path: ["node_modules/(?!@ledgerly)", "/dist/"] },
   },
 };

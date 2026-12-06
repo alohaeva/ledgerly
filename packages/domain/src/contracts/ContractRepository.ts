@@ -1,4 +1,4 @@
-import type { Contract, ContractId } from "./Contract.js";
+import type { Contract, ContractId } from "./Contract.ts";
 
 /**
  * Separated Interface for the Repository pattern (PoEAA p.322).

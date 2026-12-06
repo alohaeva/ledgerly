@@ -12,24 +12,32 @@ export interface SignContractCommand {
   amountMinor: bigint;
 }
 
+export interface ContractServiceDeps {
+  contracts: ContractRepository;
+  ids: IdGenerator;
+  clock: Clock;
+}
+
 /**
  * Seed of the Service Layer (PoEAA p.133). In M2 this becomes the single entry point
  * shared by REST, CLI and the queue worker; transactions get wrapped here in M4.
+ * Deps arrive as one object: erasable TS has no parameter properties, and named deps read better.
  */
 export class ContractService {
-  constructor(
-    private readonly contracts: ContractRepository,
-    private readonly ids: IdGenerator,
-    private readonly clock: Clock,
-  ) {}
+  readonly #deps: ContractServiceDeps;
+
+  constructor(deps: ContractServiceDeps) {
+    this.#deps = deps;
+  }
 
   async sign(cmd: SignContractCommand): Promise<ContractId> {
-    const contract = Contract.sign(this.ids.next<"Contract">(), cmd.product, cmd.amountMinor, this.clock.now());
-    await this.contracts.save(contract);
+    const { contracts, ids, clock } = this.#deps;
+    const contract = Contract.sign(ids.next<"Contract">(), cmd.product, cmd.amountMinor, clock.today());
+    await contracts.save(contract);
     return contract.id;
   }
 
   get(id: ContractId): Promise<Contract | null> {
-    return this.contracts.findById(id);
+    return this.#deps.contracts.findById(id);
   }
 }

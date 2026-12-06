@@ -1,1 +1,1 @@
-export * from "./compositionRoot.js";
+export * from "./compositionRoot.ts";

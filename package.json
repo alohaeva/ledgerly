@@ -9,19 +9,22 @@
     "test": "vitest run",
     "lint:deps": "depcruise packages --config .dependency-cruiser.cjs",
     "check": "pnpm typecheck && pnpm lint:deps && pnpm test",
-    "dev": "tsx watch packages/web/src/main.ts",
-    "db:up": "docker compose up -d postgres"
+    "dev": "node --watch --env-file-if-exists=.env packages/web/src/main.ts",
+    "db:up": "docker compose up -d postgres",
+    "start": "node --env-file-if-exists=.env packages/web/src/main.ts"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.11",
     "dependency-cruiser": "^16.0.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
     ]
+  },
+  "engines": {
+    "node": ">=26"
   }
 }

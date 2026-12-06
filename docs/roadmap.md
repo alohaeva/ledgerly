@@ -34,4 +34,16 @@ Side-by-side variants (when comparing, not replacing) live next to each other be
 
 - `web/src/main.ts` returns the `Contract` entity as JSON -> fix in M10 with DTOs.
 - `Contract` is anemic, amount is a raw `bigint` -> M2 Money. First regress it to `number` and write the failing split test.
-- Ids are UUIDv4 -> M5 UUIDv7 with an index-locality measurement.
+- Ids are UUIDv4 -> M5 UUIDv7.with an index-locality measurement.
+
+## Dependencies by milestone (ADR 0003)
+
+| Milestone | Adds |
+| --- | --- |
+| M1 | typescript 7, vitest, dependency-cruiser |
+| M2 | hono, zod, fast-check, pg-boss (queue worker) |
+| M3 | kysely, pg, @testcontainers/postgresql |
+| M4 | @mikro-orm/core, @mikro-orm/postgresql |
+| M5 | uuid (v7) |
+| M9 | hono/jsx (already in hono) |
+| M10 | stripe, pino |

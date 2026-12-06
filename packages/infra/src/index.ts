@@ -1,3 +1,3 @@
-export * from "./system/SystemClock.js";
-export * from "./system/RandomIdGenerator.js";
-export * from "./persistence/in-memory/InMemoryContractRepository.js";
+export * from "./system/SystemClock.ts";
+export * from "./system/RandomIdGenerator.ts";
+export * from "./persistence/in-memory/InMemoryContractRepository.ts";

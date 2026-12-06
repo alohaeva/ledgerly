@@ -4,7 +4,11 @@
  * Evolves in M4 (dirty tracking hooks for Unit of Work) and M7 (version for optimistic lock).
  */
 export abstract class Entity<TId extends string> {
-  protected constructor(public readonly id: TId) {}
+  readonly id: TId;
+
+  protected constructor(id: TId) {
+    this.id = id;
+  }
 
   equals(other: Entity<TId> | null | undefined): boolean {
     if (other == null) return false;
