@@ -34,7 +34,7 @@ Side-by-side variants (when comparing, not replacing) live next to each other be
 
 - `web/src/main.ts` returns the `Contract` entity as JSON -> fix in M10 with DTOs.
 - `Contract` is anemic, amount is a raw `bigint` -> M2 Money. First regress it to `number` and write the failing split test.
-- Ids are UUIDv4 -> M5 UUIDv7.with an index-locality measurement.
+- Ids are UUIDv4 -> M5 swaps to built-in `crypto.randomUUIDv7()` after measuring index locality (v4 vs v7).
 
 ## Dependencies by milestone (ADR 0003)
 
@@ -44,6 +44,6 @@ Side-by-side variants (when comparing, not replacing) live next to each other be
 | M2 | hono, zod, fast-check, pg-boss (queue worker) |
 | M3 | kysely, pg, @testcontainers/postgresql |
 | M4 | @mikro-orm/core, @mikro-orm/postgresql |
-| M5 | uuid (v7) |
+| M5 | nothing: `crypto.randomUUIDv7()` is built into Node 26 |
 | M9 | hono/jsx (already in hono) |
 | M10 | stripe, pino |

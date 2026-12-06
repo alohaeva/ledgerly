@@ -27,7 +27,7 @@ pattern we practise is rejected or deferred to a comparison milestone.
 | Jobs (M2/M7) | pg-boss | Pessimistic lock thinking for the invoice run | BullMQ (adds Redis) |
 | Dates | Temporal (built in) | Value Object | date-fns, dayjs, Date (ADR 0004) |
 | Money | own `Money` with bigint | Money, Value Object | dinero.js |
-| IDs (M5) | `uuid` v7 | Identity Field | — |
+| IDs (M5) | `crypto.randomUUIDv7()` (built in) | Identity Field | `uuid` package |
 | Tests | Vitest, fast-check, @testcontainers/postgresql | Service Stub | Jest, node:test (less DX) |
 | Logging | pino | — | winston |
 | Config | `--env-file` + Zod parse | — | dotenv |
