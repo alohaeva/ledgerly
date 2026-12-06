@@ -1,0 +1,27 @@
+{
+  "name": "ledgerly",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "lint:deps": "depcruise packages --config .dependency-cruiser.cjs",
+    "check": "pnpm typecheck && pnpm lint:deps && pnpm test",
+    "dev": "tsx watch packages/web/src/main.ts",
+    "db:up": "docker compose up -d postgres"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "dependency-cruiser": "^16.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

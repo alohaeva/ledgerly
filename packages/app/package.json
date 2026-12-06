@@ -1,0 +1,7 @@
+{
+  "name": "@ledgerly/app",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@ledgerly/domain": "workspace:*" }
+}
