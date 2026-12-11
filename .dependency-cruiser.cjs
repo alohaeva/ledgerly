@@ -11,8 +11,26 @@ module.exports = {
       from: {},
       to: { circular: true },
     },
-
-    // TODO(human): add the layering rules here.
+    {
+      name: "not-infra-from-domain-by-path",
+      comment:
+          "Don't allow dependencies from domain to infra",
+      severity: "error",
+      from: {
+        path: '^packages/domain'
+      },
+      to: { path: ["^packages/infra/", "^@ledgerly/infra$"] },
+    },
+    {
+      name: "only-within-domain",
+      comment:
+          "Allow dependencies only within domain",
+      severity: "error",
+      from: {
+        path: "^packages/domain/"
+      },
+      to: { pathNot: "^packages/domain/" },
+    },
   ],
   options: {
     tsConfig: { fileName: "tsconfig.base.json" },
@@ -21,6 +39,7 @@ module.exports = {
     tsPreCompilationDeps: true,
     combinedDependencies: true,
     enhancedResolveOptions: { exportsFields: ["exports"], conditionNames: ["import", "default"] },
-    exclude: { path: "node_modules/(?!@ledgerly)|/dist/" },
+    exclude: { path: "^packages/[^/]+/(dist|node_modules)/" },
+    doNotFollow: { path: "node_modules" },
   },
 };

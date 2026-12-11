@@ -3,3 +3,4 @@ dist
 *.tsbuildinfo
 .env
 .idea
+__arch_canary__

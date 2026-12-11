@@ -6,12 +6,13 @@
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b",
-    "test": "vitest run",
+    "test": "vitest run packages",
     "lint:deps": "depcruise packages --config .dependency-cruiser.cjs",
-    "check": "pnpm typecheck && pnpm lint:deps && pnpm test",
+    "check": "pnpm typecheck && pnpm lint:deps && pnpm test && pnpm test:arch",
     "dev": "node --watch --env-file-if-exists=.env packages/web/src/main.ts",
     "db:up": "docker compose up -d postgres",
-    "start": "node --env-file-if-exists=.env packages/web/src/main.ts"
+    "start": "node --env-file-if-exists=.env packages/web/src/main.ts",
+    "test:arch": "vitest run arch"
   },
   "devDependencies": {
     "@swc/core": "^1.16.30",
