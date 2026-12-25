@@ -31,6 +31,54 @@ module.exports = {
       },
       to: { pathNot: "^packages/domain/" },
     },
+    // Must block: app → @ledgerly/infra
+    // Must block: app → ./../../infra/src/...
+    {
+      name: "not-infra-from-app",
+      comment:
+          "Don't allow dependencies from app to infra",
+      severity: "error",
+      from: {
+        path: '^packages/app'
+      },
+      to: { path: ["^packages/infra/", "^@ledgerly/infra$"] },
+    },
+    // Must block: app → @ledgerly/web
+    {
+      name: "not-web-from-app",
+      comment:
+          "Allow dependencies only within domain",
+      severity: "error",
+      from: {
+        path: '^packages/app'
+      },
+      to: { path: ["^packages/web/", "^@ledgerly/web"] },
+    },
+    // Must block: node:fs from a non-test file
+    {
+      name: "only-infra-from-app",
+      comment:
+          "Allow dependencies only within domain",
+      severity: "error",
+      from: {
+        path: '^packages/app'
+      },
+      to: { path: ["^packages/infra/", "^@ledgerly/infra$"] },
+    },
+    // Must block: an npm package from a non-test file
+    {
+      name: "only-infra-from-app",
+      comment:
+          "Allow dependencies only within domain",
+      severity: "error",
+      from: {
+        path: '^packages/app'
+      },
+      to: { path: ["^packages/infra/", "^@ledgerly/infra$"] },
+    },
+    // Must allow
+    // app → @ledgerly/domain
+    // *.test.ts → vitest
   ],
   options: {
     tsConfig: { fileName: "tsconfig.base.json" },
