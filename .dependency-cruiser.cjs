@@ -31,54 +31,28 @@ module.exports = {
       },
       to: { pathNot: "^packages/domain/" },
     },
-    // Must block: app → @ledgerly/infra
-    // Must block: app → ./../../infra/src/...
+    // Allowlist, so node:* and npm packages are blocked too, not only infra and web.
     {
-      name: "not-infra-from-app",
+      name: "app-only-domain",
       comment:
-          "Don't allow dependencies from app to infra",
+          "app may import only domain and itself",
       severity: "error",
       from: {
-        path: '^packages/app'
+        path: "^packages/app/",
+        pathNot: "\\.test\\.ts$"
       },
-      to: { path: ["^packages/infra/", "^@ledgerly/infra$"] },
+      to: { pathNot: "^packages/(app|domain)/" },
     },
-    // Must block: app → @ledgerly/web
     {
-      name: "not-web-from-app",
+      name: "app-tests-only-domain-and-vitest",
       comment:
-          "Allow dependencies only within domain",
+          "app tests may also import vitest, but still not infra or web",
       severity: "error",
       from: {
-        path: '^packages/app'
+        path: "^packages/app/.*\\.test\\.ts$"
       },
-      to: { path: ["^packages/web/", "^@ledgerly/web"] },
+      to: { pathNot: ["^packages/(app|domain)/", "/node_modules/vitest/"] },
     },
-    // Must block: node:fs from a non-test file
-    {
-      name: "only-infra-from-app",
-      comment:
-          "Allow dependencies only within domain",
-      severity: "error",
-      from: {
-        path: '^packages/app'
-      },
-      to: { path: ["^packages/infra/", "^@ledgerly/infra$"] },
-    },
-    // Must block: an npm package from a non-test file
-    {
-      name: "only-infra-from-app",
-      comment:
-          "Allow dependencies only within domain",
-      severity: "error",
-      from: {
-        path: '^packages/app'
-      },
-      to: { path: ["^packages/infra/", "^@ledgerly/infra$"] },
-    },
-    // Must allow
-    // app → @ledgerly/domain
-    // *.test.ts → vitest
   ],
   options: {
     tsConfig: { fileName: "tsconfig.base.json" },

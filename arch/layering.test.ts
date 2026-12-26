@@ -40,6 +40,23 @@ const CASES: Case[] = [
   { layer: "domain", name: "node-builtin", source: `import "node:crypto";`, rule: "only-within-domain" },
   { layer: "domain", name: "npm-package", source: `import "vitest";`, rule: "only-within-domain" },
   { layer: "domain", name: "same-layer", source: `import "../shared/Entity.ts";`, rule: null },
+
+  // app may import only domain and itself
+  { layer: "app", name: "bare-infra", source: `import "@ledgerly/infra";`, rule: "app-only-domain" },
+  { layer: "app", name: "relative-infra", source: `import "../../../infra/src/index.ts";`, rule: "app-only-domain" },
+  { layer: "app", name: "bare-web", source: `import "@ledgerly/web";`, rule: "app-only-domain" },
+  { layer: "app", name: "relative-web", source: `import "../../../web/src/main.ts";`, rule: "app-only-domain" },
+  { layer: "app", name: "node-builtin", source: `import "node:fs";`, rule: "app-only-domain" },
+  { layer: "app", name: "npm-package", source: `import "vitest";`, rule: "app-only-domain" },
+  { layer: "app", name: "bare-domain", source: `import "@ledgerly/domain";`, rule: null },
+  { layer: "app", name: "same-layer", source: `import "../index.ts";`, rule: null },
+  // app test files may also import vitest, nothing else (a name ending in .test makes the canary a test file)
+  { layer: "app", name: "vitest.test", source: `import "vitest";`, rule: null },
+  { layer: "app", name: "bare-domain.test", source: `import "@ledgerly/domain";`, rule: null },
+  { layer: "app", name: "bare-infra.test", source: `import "@ledgerly/infra";`, rule: "app-tests-only-domain-and-vitest" },
+  { layer: "app", name: "relative-web.test", source: `import "../../../web/src/main.ts";`, rule: "app-tests-only-domain-and-vitest" },
+  { layer: "app", name: "node-builtin.test", source: `import "node:fs";`, rule: "app-tests-only-domain-and-vitest" },
+  { layer: "app", name: "npm-package.test", source: `import "@swc/core";`, rule: "app-tests-only-domain-and-vitest" },
 ];
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
