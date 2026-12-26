@@ -2,7 +2,7 @@
   "name": "ledgerly",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.0.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b",
@@ -20,12 +20,6 @@
     "dependency-cruiser": "^18.9.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@swc/core",
-      "esbuild"
-    ]
   },
   "engines": {
     "node": ">=26"
