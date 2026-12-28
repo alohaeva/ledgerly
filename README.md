@@ -17,8 +17,7 @@ docs/
 ```
 
 ```bash
-nvm use                      # Node 26 from .nvmrc
-npm i -g pnpm                # corepack is no longer bundled with Node
+mise install                 # Node and pnpm from mise.toml
 pnpm install && pnpm check   # typecheck (tsc 7) + dependency rules + tests
 cp .env.example .env && pnpm dev   # http://localhost:3000/health
 ```
